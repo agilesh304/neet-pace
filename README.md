@@ -2,7 +2,7 @@
 
 A lightweight, offline-first mobile web app built for NEET 2027 self-study and partial-drop students who want a realistic pace without rigid timetable guilt.
 
-**Live Demo:** https://neet-pace.pages.dev
+**Live Demo:** https://neet-pace.agilesh304.workers.dev
 
 ## Why it's structured this way
 
