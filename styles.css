@@ -1,0 +1,850 @@
+/* ==========================================================================
+   NEET 2027 — Calm, High-Craft Mobile-First Design System
+   ========================================================================== */
+
+:root {
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-subtle: #F9FAFB;
+  --border: #E6E8EC;
+  --border-strong: #D1D5DB;
+  --ink: #111827;
+  --ink-secondary: #4B5563;
+  --muted: #6B7280;
+  --accent: #0F766E;
+  --accent-soft: #CCFBF1;
+  --accent-ink: #0F766E;
+
+  /* Muted Subject Tints */
+  --bio-bg: #ECFDF5;
+  --bio-ink: #065F46;
+  --chem-bg: #FFFBEB;
+  --chem-ink: #92400E;
+  --phys-bg: #EFF6FF;
+  --phys-ink: #1E40AF;
+
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --warn-bg: #FFFBEB;
+  --warn-ink: #92400E;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sheet: 0 -8px 32px rgba(17, 24, 39, 0.14);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-height: 64px;
+}
+
+[data-theme="dark"] {
+  --bg: #0F1419;
+  --surface: #171D24;
+  --surface-subtle: #1E2630;
+  --border: #28323E;
+  --border-strong: #374151;
+  --ink: #F3F4F6;
+  --ink-secondary: #D1D5DB;
+  --muted: #9CA3AF;
+  --accent: #14B8A6;
+  --accent-soft: rgba(20, 184, 166, 0.16);
+  --accent-ink: #5EEAD4;
+
+  --bio-bg: rgba(16, 185, 129, 0.14);
+  --bio-ink: #6EE7B7;
+  --chem-bg: rgba(245, 158, 11, 0.14);
+  --chem-ink: #FCD34D;
+  --phys-bg: rgba(59, 130, 246, 0.14);
+  --phys-ink: #93C5FD;
+
+  --danger: #F87171;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(248, 113, 113, 0.3);
+  --warn-bg: rgba(245, 158, 11, 0.12);
+  --warn-ink: #FCD34D;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+#app,
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   ULTRA-MINIMAL TOP BAR
+   ========================================================================== */
+.top-bar {
+  flex-shrink: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(12px + var(--safe-top)) 16px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-bar-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid var(--border);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  color: var(--ink-secondary);
+  transition: background 0.15s ease;
+}
+
+.icon-btn:hover, .icon-btn:active {
+  background: var(--surface);
+}
+
+/* ==========================================================================
+   MAIN CONTENT AREA (SOLE SCROLLABLE CONTAINER)
+   ========================================================================== */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   CARDS & TYPOGRAPHY
+   ========================================================================== */
+.main-content > * {
+  flex-shrink: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-compact {
+  padding: 14px 16px;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.muted-text {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   LINEAR PROGRESS BAR
+   ========================================================================== */
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-track.thin {
+  height: 4px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* ==========================================================================
+   TAGS / PILLS (Max 2 per card)
+   ========================================================================== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tag-bio { background: var(--bio-bg); color: var(--bio-ink); }
+.tag-chem { background: var(--chem-bg); color: var(--chem-ink); }
+.tag-phys { background: var(--phys-bg); color: var(--phys-ink); }
+.tag-neutral { background: var(--surface-subtle); color: var(--ink-secondary); border: 1px solid var(--border); }
+.tag-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.tag-danger { background: var(--danger-bg); color: var(--danger); }
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   BUTTONS & TAP TARGETS (Min 44x44)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:active {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost {
+  color: var(--accent-ink);
+  padding: 0 12px;
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ==========================================================================
+   CHECKBOX ITEMS (44x44 tap target)
+   ========================================================================== */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.check-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: -10px 0 -10px -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.75px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: #FFFFFF;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.check-btn.is-done .check-circle {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.is-done-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   SEGMENTED CONTROL & FILTER PILLS
+   ========================================================================== */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--border);
+  padding: 3px;
+  border-radius: var(--radius-md);
+  gap: 3px;
+}
+
+.seg-btn {
+  min-height: 40px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.pill-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: none;
+}
+.pill-bar::-webkit-scrollbar { display: none; }
+
+.filter-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.filter-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   INPUTS & FORMS
+   ========================================================================== */
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.quick-add-form {
+  display: flex;
+  gap: 8px;
+}
+
+.quick-add-form .input {
+  flex: 1;
+}
+
+/* ==========================================================================
+   CHAPTER ACCORDION ROWS
+   ========================================================================== */
+.chapter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.chapter-summary {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.chapter-details {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.chunk-row {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.chunk-row:last-of-type {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   ROADMAP WEEK NAVIGATION & DAY CARDS
+   ========================================================================== */
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.week-label {
+  text-align: center;
+  flex: 1;
+}
+
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.day-card.is-today {
+  border-color: var(--accent);
+}
+
+.day-card.is-rest {
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+   FLASHCARD REVIEW
+   ========================================================================== */
+.flashcard {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+}
+
+.flashcard-body {
+  font-size: 16px;
+  font-weight: 500;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   BOTTOM NAVIGATION (4 TABS, FLEX-SHRINK: 0)
+   ========================================================================== */
+.bottom-nav {
+  flex-shrink: 0;
+  width: 100%;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: calc(var(--nav-height) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nav-tab.active {
+  color: var(--accent-ink);
+}
+
+/* ==========================================================================
+   BOTTOM SHEET & BACKDROP
+   ========================================================================== */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(17, 24, 39, 0.42);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.sheet-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet-panel,
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 16px 20px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-sheet);
+  transform: translateY(100%);
+  transition: transform 0.22s ease;
+}
+
+.sheet-backdrop.open .sheet-panel {
+  transform: translateY(0);
+}
+
+.sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  margin: 0 auto 14px;
+}
+
+.sheet-section {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sheet-section:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   UNDO TOAST
+   ========================================================================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-height) + var(--safe-bottom) + 12px);
+  transform: translate(-50%, 16px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #111827;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  max-width: calc(100vw - 32px);
+}
+
+[data-theme="dark"] .toast {
+  background: #F3F4F6;
+  color: #111827;
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.toast-undo {
+  color: #5EEAD4;
+  font-weight: 700;
+  min-height: 28px;
+  padding: 0 4px;
+}
+
+[data-theme="dark"] .toast-undo {
+  color: #0F766E;
+}
+
+/* ==========================================================================
+   TIMER DISPLAY
+   ========================================================================== */
+.timer-digits {
+  font-size: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* ==========================================================================
+   MOCK STEPPERS GRID
+   ========================================================================== */
+.mock-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 4px;
+}
+
+/* Utility */
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   RECALL 2-LAYER & PROGRESS OVERVIEW ADDITIONS
+   ========================================================================== */
+.inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  min-height: 28px;
+  padding: 2px 0;
+  align-self: flex-start;
+}
+
+.reveal-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.segmented-bar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+  gap: 2px;
+}
+
+.seg-fresh { background: #F59E0B; }
+.seg-strength { background: #3B82F6; }
+.seg-locked { background: var(--accent); }
+.seg-due { background: #EF4444; }
+
+.memory-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dots-strip {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 5px;
+  padding: 4px 0;
+}
+
+.day-dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.day-dot.studied { background: var(--accent); }
+.day-dot.exam { background: #60A5FA; }
+.day-dot.today-ring { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* ==========================================================================
+   READINESS MARKER TICKS (350 & 400)
+   ========================================================================== */
+.readiness-bar-wrap {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.readiness-tick {
+  position: absolute;
+  top: -2px;
+  width: 1.5px;
+  height: 10px;
+  background: var(--ink-secondary);
+  transform: translateX(-50%);
+}
+
+.readiness-tick-label {
+  position: absolute;
+  top: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
