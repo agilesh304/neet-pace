@@ -2,5 +2,6 @@
 Thumbs.db
 *.log
 .vscode/
+.wrangler/
 *.tmp
 *.bak
